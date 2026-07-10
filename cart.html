@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="css/style-en.css">
   <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart-drawer.css">
   <style>
     .cart-page { padding: 30px 0 60px; position: relative; overflow: hidden; }
     .cart-page::after {
@@ -170,9 +172,44 @@
     }
     .btn-checkout:hover { background: var(--teal-dark); }
 
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .cart-layout { grid-template-columns: 1fr 320px; gap: 20px; }
+    }
     @media (max-width: 768px) {
-      .cart-layout { grid-template-columns: 1fr; }
+      .cart-layout { grid-template-columns: 1fr; gap: 20px; }
       .cart-page::after { display: none; }
+      .cart-table th:nth-child(2),
+      .cart-table td:nth-child(2) { display: none; }
+      .cart-table { font-size: 0.8rem; }
+      .cart-table th, .cart-table td { padding: 10px 8px; }
+      .cart-product-img { width: 48px; height: 48px; }
+      .cart-product-cell { gap: 10px; }
+      .cart-product-name { font-size: 0.82rem; }
+      .coupon-box { flex-direction: column; gap: 8px; padding: 14px; }
+      .cart-totals { padding: 20px; }
+      .cart-totals h2 { font-size: 1.1rem; }
+      .total-row { font-size: 0.85rem; }
+      .total-row.grand .label { font-size: 1rem; }
+      .total-row.grand .value { font-size: 1.1rem; }
+    }
+    @media (max-width: 480px) {
+      .cart-table th:nth-child(3),
+      .cart-table td:nth-child(3) { display: none; }
+      .cart-table th, .cart-table td { padding: 8px 6px; font-size: 0.75rem; }
+      .cart-product-img { width: 40px; height: 40px; }
+      .cart-product-name { font-size: 0.75rem; }
+      .cart-product-cell { gap: 8px; }
+      .cart-qty-btn { width: 28px; height: 28px; }
+      .cart-qty-val { width: 32px; font-size: 0.75rem; }
+      .coupon-input { font-size: 0.8rem; padding: 10px; }
+      .btn-coupon { padding: 10px 16px; font-size: 0.8rem; }
+      .cart-totals { padding: 16px; }
+      .cart-totals h2 { font-size: 1rem; }
+      .total-row { font-size: 0.8rem; padding: 8px 0; }
+      .total-row.grand .label { font-size: 0.9rem; }
+      .total-row.grand .value { font-size: 1rem; }
+      .btn-checkout { padding: 12px; font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -226,22 +263,53 @@
     <div class="footer-top">
       <div class="container">
         <div class="footer-top-inner">
-          <div class="footer-col"><a href="privacy-policy.html">Privacy Policy</a><br><a href="quality-policy.html">Quality Policy</a><br><a href="hse-policy.html">HSE Policy</a></div>
-          <div class="footer-brand"><img src="assets/images/sd-logo-footer.webp" alt="Snow Dunes" class="footer-logo"></div>
-          <div class="footer-col footer-partners"><h4>MORE ENTERTAINMENT DESTINATIONS</h4><div class="partner-logos"><img src="assets/images/angry-birds.png" alt="Angry Birds World" style="height:30px;"><img src="assets/images/virtuocity.png" alt="Virtuocity" style="height:30px;"></div></div>
+          <div class="footer-col">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="quality-policy.html">Quality Policy</a>
+            <a href="hse-policy.html">HSE Policy</a>
+          </div>
+          <div class="footer-brand">
+            <a href="index.html"><img src="assets/images/sd-logo-footer.webp" alt="Snow Dunes" class="footer-logo"></a>
+          </div>
+          <div class="footer-col footer-partners">
+            <h4>MORE ENTERTAINMENT DESTINATIONS</h4>
+            <div class="partner-logos">
+              <a href="#"><img src="assets/images/angry-birds.png" alt="Angry Birds World"></a>
+              <a href="#"><img src="assets/images/virtuocity.png" alt="Virtuocity"></a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container">
         <div class="footer-bottom-inner">
-          <div class="footer-social"><span>CONNECT & SHARE</span><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-tiktok"></i></a><a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a></div><a href="tel:+97440420444" class="footer-phone"><i class="fab fa-whatsapp"></i> +974 4042 0444</a></div>
-          <div class="footer-app"><span>Download Leisure Qatar App</span><div class="app-buttons"><img src="assets/images/app-store.png" alt="App Store" style="height:32px;"><img src="assets/images/google-play.png" alt="Google Play" style="height:32px;"></div></div>
+          <div class="footer-social">
+            <h5>CONNECT & SHARE</h5>
+            <div class="social-links">
+              <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+            </div>
+          </div>
+          <div class="footer-app">
+            <h5>Download Leisure Qatar App</h5>
+            <div class="app-buttons">
+              <a href="#"><img src="assets/images/app-store.png" alt="App Store"></a>
+              <a href="#"><img src="assets/images/google-play.png" alt="Google Play"></a>
+            </div>
+          </div>
+          <div class="footer-contact">
+            <span class="footer-copy">&copy; 2026 Snow Dunes. All rights reserved.</span>
+          </div>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="js/main-en.js"></script>
   <script src="js/cart.js"></script>
   <script>
     var productImages = {
