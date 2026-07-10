@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Snow Dunes | Payment Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style-en.css"/>
+  <link rel="stylesheet" href="css/footer.css"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f5f7fa; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Main */
+    .otp-hero { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .otp-hero-inner { width: 100%; max-width: 420px; margin: 0 auto; }
+
+    .otp-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); overflow: hidden; }
+
+    /* Card Header */
+    .otp-card-header { background: linear-gradient(135deg, #0ea5e9, #0284c7); padding: 1.5rem; text-align: center; position: relative; overflow: hidden; }
+    .otp-card-header::before { content: ''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    .otp-card-header::after { content: ''; position: absolute; bottom: -20px; left: -20px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.04); }
+    .otp-shield { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; margin: 0 auto .75rem; }
+    .otp-shield .material-icons { font-size: 1.8rem; color: #fff; }
+    .otp-card-title { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: .25rem; }
+    .otp-card-sub { font-size: .78rem; color: rgba(255,255,255,.75); }
+
+    /* Summary */
+    .otp-summary { padding: 1rem 1.25rem; border-bottom: 1px solid #f0f2f5; }
+    .otp-sum-row { display: flex; align-items: center; justify-content: space-between; padding: .6rem 0; }
+    .otp-sum-row + .otp-sum-row { border-top: 1px solid #f5f6f8; }
+    .otp-sum-right { display: flex; align-items: center; gap: .5rem; }
+    .otp-sum-icon { width: 28px; height: 28px; border-radius: 6px; background: #f0f4f8; display: flex; align-items: center; justify-content: center; }
+    .otp-sum-icon .material-icons { font-size: .9rem; color: #6b7c93; }
+    .otp-sum-label { font-size: .78rem; color: #6b7c93; font-weight: 500; }
+    .otp-sum-val { font-size: .85rem; font-weight: 700; color: #111827; }
+    .otp-sum-val.amt { font-size: 1rem; color: #0ea5e9; font-weight: 800; }
+
+    /* OTP Section */
+    .otp-otp-section { padding: 1.75rem 1.25rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+    .otp-key-icon { width: 52px; height: 52px; border-radius: 50%; background: #f0f9ff; display: flex; align-items: center; justify-content: center; margin-bottom: .25rem; }
+    .otp-key-icon .material-icons { font-size: 1.4rem; color: #0ea5e9; }
+    .otp-otp-title { font-size: 1.1rem; font-weight: 800; color: #111827; text-align: center; margin: 0; }
+    .otp-otp-desc { font-size: .82rem; color: #6b7c93; text-align: center; line-height: 1.6; margin: 0; padding: 0 .5rem; }
+
+    /* OTP Boxes */
+    .otp-boxes { display: flex; justify-content: center; gap: .5rem; width: 100%; padding: .5rem 0; }
+    .otp-box { width: 48px; height: 56px; border: 2px solid #e5e7eb; border-radius: 10px; background: #fff; font-size: 1.4rem; font-weight: 800; color: #111827; text-align: center; outline: none; caret-color: #0ea5e9; font-family: 'Inter', monospace; transition: border-color .15s, box-shadow .15s; }
+    .otp-box:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,.1); }
+    .otp-box.filled { border-color: #0ea5e9; background: #f0f9ff; }
+    .otp-box.otp-error { border-color: #ef4444; background: #fef2f2; animation: otpShake .4s ease; }
+    .otp-box.otp-success { border-color: #22c55e; background: #f0fdf4; }
+
+    @keyframes otpShake { 0%,100%{ transform:translateX(0) } 20%{ transform:translateX(-5px) } 40%{ transform:translateX(5px) } 60%{ transform:translateX(-3px) } 80%{ transform:translateX(3px) } }
+
+    .otp-counter { font-size: .72rem; color: #9ca3af; text-align: center; }
+    .otp-err { text-align: center; font-size: .8rem; font-weight: 600; color: #ef4444; min-height: 1rem; }
+
+    /* Resend */
+    .otp-resend-row { text-align: center; }
+    .otp-resend { background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; color: #0ea5e9; padding: .25rem; transition: color .2s; }
+    .otp-resend:hover { color: #0369a1; }
+    .otp-resend:disabled { color: #9ca3af; cursor: default; }
+    .otp-timer-text { font-size: .72rem; color: #9ca3af; }
+
+    /* Confirm Button */
+    .otp-btn { width: 100%; padding: .9rem 1rem; background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; font-size: .95rem; font-weight: 700; border-radius: 10px; border: none; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: .5rem; transition: all .2s; }
+    .otp-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14,165,233,.3); }
+    .otp-btn:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+    .otp-btn .material-icons { font-size: 1rem; }
+
+    .otp-secure-text { font-size: .72rem; color: #9ca3af; text-align: center; display: flex; align-items: center; justify-content: center; gap: .3rem; padding-top: .5rem; }
+    .otp-secure-text .material-icons { font-size: .75rem; color: #22c55e; }
+
+    .hidden { display: none !important; }
+
+    /* Success */
+    .otp-success { text-align: center; padding: 2rem 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+    .otp-success-icon { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #22c55e, #16a34a); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(34,197,94,.3); animation: otpPop .4s ease; }
+    @keyframes otpPop { from{transform:scale(0)}to{transform:scale(1)} }
+    .otp-success-icon .material-icons { font-size: 2rem; color: #fff; }
+    .otp-success-title { font-size: 1.2rem; font-weight: 800; color: #111827; }
+    .otp-success-sub { font-size: .84rem; color: #6b7c93; line-height: 1.65; }
+    .otp-ref-box { background: #f8fafc; border-radius: 10px; padding: .65rem 1.25rem; width: 100%; }
+    .otp-ref-lbl { font-size: .7rem; color: #9ca3af; margin-bottom: .15rem; }
+    .otp-ref-val { font-size: .95rem; font-weight: 800; color: #0ea5e9; }
+
+    /* Reject */
+    .otp-reject-icon { width: 64px; height: 64px; border-radius: 50%; background: #fef2f2; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+    .otp-reject-icon .material-icons { font-size: 2rem; color: #ef4444; }
+    .otp-reject-title { font-size: 1.1rem; font-weight: 800; color: #ef4444; text-align: center; margin: 0; }
+    .otp-reject-sub { font-size: .82rem; color: #6b7c93; text-align: center; line-height: 1.6; }
+
+    @media (max-width:480px) {
+      .otp-card { border-radius: 10px; margin: .5rem; }
+      .otp-box { width: 44px; height: 52px; font-size: 1.25rem; }
+      .otp-hero { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner container">
+      <div class="top-bar-text"><span class="material-icons">schedule</span> Open Today: 12 PM - 12 AM</div>
+      <div class="top-bar-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo"><img src="assets/images/logo.webp" alt="Snow Dunes"></a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html#home" class="nav-link">Snow Theme Park Qatar</a>
+        <a href="index.html#tickets" class="nav-link">Tickets & Packages</a>
+        <a href="index.html#attractions" class="nav-link">Attractions</a>
+        <a href="index.html#birthday" class="nav-link">Birthday Packages</a>
+        <a href="gift-card.html" class="nav-link">Gift Card</a>
+        <a href="index.html#contact" class="nav-link">Contact us</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#" class="btn-book sd-cart-link" style="position:relative;">
+          <span class="material-icons">shopping_cart</span>
+          <span class="sd-cart-badge" style="position:absolute;top:-6px;right:-6px;background:#e74c3c;color:#fff;font-size:0.65rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;display:none;"></span>
+        </a>
+        <a href="index.html#tickets" class="btn-book"><span class="material-icons">confirmation_number</span> Book Now</a>
+        <button class="menu-toggle" id="menuToggle"><span class="material-icons">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="otp-hero">
+    <div class="otp-hero-inner">
+
+      <!-- Success Screen (hidden) -->
+      <div class="otp-card hidden" id="otp-success-card">
+        <div class="otp-success">
+          <div class="otp-success-icon"><span class="material-icons">check</span></div>
+          <h2 class="otp-success-title">Payment Successful!</h2>
+          <p class="otp-success-sub">Your payment has been verified successfully.<br/>Booking details will be sent to you shortly.</p>
+          <div class="otp-ref-box"><div class="otp-ref-lbl">Reference</div><div class="otp-ref-val" id="success-ref">—</div></div>
+          <div class="otp-ref-box" style="margin-top:.4rem"><div class="otp-ref-lbl">Activity</div><div class="otp-ref-val" id="success-company">—</div></div>
+          <div class="otp-ref-box" style="margin-top:.4rem"><div class="otp-ref-lbl">Amount Paid</div><div class="otp-ref-val" id="success-amount">—</div></div>
+          <button type="button" class="otp-btn" style="margin-top:.5rem" onclick="sessionStorage.clear(); window.location.href='index.html'">
+            <span class="material-icons" style="font-size:1rem">home</span> Back to Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Reject Screen (hidden) -->
+      <div class="otp-card hidden" id="otp-reject-card">
+        <div style="padding:2rem 1.25rem;display:flex;flex-direction:column;align-items:center;gap:.75rem;">
+          <div class="otp-reject-icon"><span class="material-icons">cancel</span></div>
+          <h2 class="otp-reject-title">Payment Rejected</h2>
+          <p class="otp-reject-sub">We're sorry, your payment has been declined.<br/>Please check your card details and try again.</p>
+          <button type="button" class="otp-btn" style="margin-top:.5rem;background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="sessionStorage.clear(); window.location.href='secure-checkout.html'">
+            <span class="material-icons" style="font-size:1rem">arrow_back</span> Back to Payment
+          </button>
+        </div>
+      </div>
+
+      <!-- OTP Form -->
+      <div id="otp-card" class="otp-card">
+        <div class="otp-card-inner">
+
+          <!-- Header -->
+          <div class="otp-card-header">
+            <div class="otp-shield"><span class="material-icons">shield</span></div>
+            <div class="otp-card-title">Verify Transaction</div>
+            <div class="otp-card-sub">Secure protection & verification service</div>
+          </div>
+
+          <!-- Summary -->
+          <div class="otp-summary">
+            <div class="otp-sum-row">
+              <div class="otp-sum-right">
+                <div class="otp-sum-icon"><span class="material-icons">credit_card</span></div>
+                <span class="otp-sum-label">Card</span>
+              </div>
+              <span class="otp-sum-val" id="otp-card-num">—</span>
+            </div>
+            <div class="otp-sum-row">
+              <div class="otp-sum-right">
+                <div class="otp-sum-icon"><span class="material-icons">account_balance_wallet</span></div>
+                <span class="otp-sum-label">Amount</span>
+              </div>
+              <span class="otp-sum-val amt" id="otp-amount">—</span>
+            </div>
+          </div>
+
+          <!-- OTP Section -->
+          <div class="otp-otp-section">
+            <div class="otp-key-icon"><span class="material-icons">lock</span></div>
+            <h1 class="otp-otp-title">Enter Verification Code</h1>
+            <p class="otp-otp-desc" id="otp-sub-text">Enter the verification code sent to your device to confirm your identity</p>
+
+            <div class="otp-boxes" id="otp-boxes">
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" data-idx="0" autofocus/>
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" data-idx="1"/>
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" data-idx="2"/>
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" data-idx="3"/>
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" data-idx="4"/>
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" data-idx="5"/>
+            </div>
+
+            <div class="otp-counter" id="otp-counter"></div>
+            <div class="otp-err" id="otp-err"></div>
+
+            <div class="otp-resend-row">
+              <button class="otp-resend" id="otp-resend-btn">Resend Code</button>
+              <div class="otp-timer-text" id="otp-timer-text"></div>
+            </div>
+
+            <button type="button" class="otp-btn" id="otp-confirm-btn" disabled>
+              <span class="material-icons">check_circle</span> Confirm Payment
+            </button>
+
+            <div class="otp-secure-text">
+              <span class="material-icons">lock</span> Encrypted & Secure Transaction 100%
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-top-inner">
+          <div class="footer-col">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Quality Policy</a>
+            <a href="#">HSE Policy</a>
+          </div>
+          <div class="footer-brand">
+            <a href="index.html"><img src="assets/images/sd-logo-footer.webp" alt="Snow Dunes" class="footer-logo"></a>
+          </div>
+          <div class="footer-col footer-partners">
+            <h4>MORE ENTERTAINMENT DESTINATIONS</h4>
+            <div class="partner-logos">
+              <a href="#"><img src="assets/images/angry-birds.png" alt="Angry Birds World"></a>
+              <a href="#"><img src="assets/images/virtuocity.png" alt="Virtuocity"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <div class="footer-social">
+            <h5>CONNECT & SHARE</h5>
+            <div class="social-links">
+              <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+            </div>
+          </div>
+          <div class="footer-app">
+            <h5>Download Leisure Qatar App</h5>
+            <div class="app-buttons">
+              <a href="#"><img src="assets/images/app-store.png" alt="App Store"></a>
+              <a href="#"><img src="assets/images/google-play.png" alt="Google Play"></a>
+            </div>
+          </div>
+          <div class="footer-contact">
+            <span class="footer-copy">&copy; 2026 Snow Dunes. All rights reserved.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/otp-verify.js"></script>
+</body>
+</html>

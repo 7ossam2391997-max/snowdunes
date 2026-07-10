@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Snow Dunes Qatar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-en.css">
+  <link rel="stylesheet" href="css/product.css">
+  <style>
+    .cart-page { padding: 30px 0 60px; position: relative; overflow: hidden; }
+    .cart-page::after {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, #f4a261 0%, #5ac1ff 50%, #22c55e 100%);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      opacity: 0.3;
+      z-index: 0;
+    }
+    .cart-layout { display: grid; grid-template-columns: 1fr 380px; gap: 30px; position: relative; z-index: 1; }
+    .cart-empty { text-align: center; padding: 60px 20px; grid-column: 1 / -1; }
+    .cart-empty h2 { font-size: 1.5rem; color: var(--text); margin-bottom: 12px; font-family: 'Roboto',sans-serif; }
+    .cart-empty p { color: #888; margin-bottom: 20px; font-family: 'Roboto',sans-serif; }
+    .cart-empty a { display: inline-block; padding: 12px 28px; background: var(--teal); color: #fff; border-radius: 8px; font-weight: 600; font-family: 'Roboto',sans-serif; }
+
+    /* Cart Table */
+    .cart-table { width: 100%; border-collapse: collapse; }
+    .cart-table th {
+      padding: 14px 12px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #555;
+      border-bottom: 2px solid #e0e0e0;
+      font-family: 'Roboto',sans-serif;
+    }
+    .cart-table td {
+      padding: 16px 12px;
+      font-size: 0.9rem;
+      color: #333;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+      font-family: 'Roboto',sans-serif;
+    }
+    .cart-product-cell { display: flex; align-items: center; gap: 14px; }
+    .cart-product-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+    .cart-product-name { font-weight: 600; font-size: 0.9rem; }
+    .cart-remove-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #999;
+      font-size: 1.1rem;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .cart-remove-btn:hover { color: #e74c3c; }
+    .cart-qty-cell { display: flex; align-items: center; gap: 0; border: 1px solid #e0e0e0; border-radius: 6px; width: fit-content; }
+    .cart-qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: #f5f5f5;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .cart-qty-btn:hover { background: #e0e0e0; }
+    .cart-qty-val {
+      width: 40px;
+      height: 32px;
+      border: none;
+      border-left: 1px solid #e0e0e0;
+      border-right: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 0.85rem;
+      font-family: 'Roboto',sans-serif;
+    }
+    .cart-price-col { font-weight: 500; }
+    .cart-subtotal-col { font-weight: 700; color: var(--teal); }
+
+    /* Coupon */
+    .coupon-box {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .coupon-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: 'Roboto',sans-serif;
+    }
+    .coupon-input:focus { outline: none; border-color: var(--teal); }
+    .btn-coupon {
+      padding: 12px 24px;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-family: 'Roboto',sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-coupon:hover { background: var(--teal-dark); }
+
+    /* Cart Totals */
+    .cart-totals {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .cart-totals h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: var(--text);
+      font-family: 'Roboto',sans-serif;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: 0.9rem;
+      font-family: 'Roboto',sans-serif;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .total-row:last-of-type { border-bottom: none; }
+    .total-row .label { color: #555; }
+    .total-row .value { font-weight: 700; }
+    .total-row.grand {
+      border-top: 2px solid #e0e0e0;
+      border-bottom: none;
+      margin-top: 8px;
+      padding-top: 16px;
+    }
+    .total-row.grand .label { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .total-row.grand .value { font-size: 1.2rem; font-weight: 900; color: var(--teal); }
+    .btn-checkout {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Roboto',sans-serif;
+      cursor: pointer;
+      margin-top: 20px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-checkout:hover { background: var(--teal-dark); }
+
+    @media (max-width: 768px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-page::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner container">
+      <div class="top-bar-text"><span class="material-icons">schedule</span> Open Today: 12 PM - 12 AM</div>
+      <div class="top-bar-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo"><img src="assets/images/logo.webp" alt="Snow Dunes"></a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html#home" class="nav-link">Snow Theme Park Qatar</a>
+        <a href="index.html#tickets" class="nav-link">Tickets & Packages</a>
+        <a href="index.html#attractions" class="nav-link">Attractions</a>
+        <a href="index.html#birthday" class="nav-link">Birthday Packages</a>
+        <a href="gift-card.html" class="nav-link">Gift Card</a>
+        <a href="index.html#contact" class="nav-link">Contact us</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="btn-book sd-cart-link" style="position:relative;">
+          <span class="material-icons">shopping_cart</span>
+          <span class="sd-cart-badge" style="position:absolute;top:-6px;right:-6px;background:#e74c3c;color:#fff;font-size:0.65rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;display:none;"></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle"><span class="material-icons">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="breadcrumb container">
+    <a href="index.html">Home</a> <span>›</span> Cart
+  </div>
+
+  <section class="cart-page">
+    <div class="container">
+      <div id="cartContent"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-top-inner">
+          <div class="footer-col"><a href="privacy-policy.html">Privacy Policy</a><br><a href="quality-policy.html">Quality Policy</a><br><a href="hse-policy.html">HSE Policy</a></div>
+          <div class="footer-brand"><img src="assets/images/sd-logo-footer.webp" alt="Snow Dunes" class="footer-logo"></div>
+          <div class="footer-col footer-partners"><h4>MORE ENTERTAINMENT DESTINATIONS</h4><div class="partner-logos"><img src="assets/images/angry-birds.png" alt="Angry Birds World" style="height:30px;"><img src="assets/images/virtuocity.png" alt="Virtuocity" style="height:30px;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <div class="footer-social"><span>CONNECT & SHARE</span><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-tiktok"></i></a><a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a></div><a href="tel:+97440420444" class="footer-phone"><i class="fab fa-whatsapp"></i> +974 4042 0444</a></div>
+          <div class="footer-app"><span>Download Leisure Qatar App</span><div class="app-buttons"><img src="assets/images/app-store.png" alt="App Store" style="height:32px;"><img src="assets/images/google-play.png" alt="Google Play" style="height:32px;"></div></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script>
+    var productImages = {
+      'Snowy Tuesday': 'assets/images/product-snowy-tuesday.webp',
+      'Regular Day Pass': 'assets/images/product-regular-pass.webp',
+      'VIP Day Pass': 'assets/images/product-vip-pass.webp',
+      'Unlimited Day Pass': 'assets/images/product-unlimited-pass.webp',
+      'Gift Card – SD': 'assets/images/product-gift-card.webp'
+    };
+
+    function renderCart() {
+      var cart = sdGetCart();
+      var el = document.getElementById('cartContent');
+
+      if (cart.length === 0) {
+        el.innerHTML = '<div class="cart-empty"><h2>Your cart is currently empty.</h2><p>Add some snow fun to your cart!</p><a href="index.html#tickets">Browse Tickets</a></div>';
+        return;
+      }
+
+      var subtotal = sdGetTotalPrice();
+      var total = subtotal;
+
+      var rows = '';
+      cart.forEach(function(item, i) {
+        var img = productImages[item.name] || 'assets/images/product-gift-card.webp';
+        rows += '<tr>' +
+          '<td><div class="cart-product-cell">' +
+            '<button class="cart-remove-btn" onclick="removeItem(' + i + ')" title="Remove"><span class="material-icons">close</span></button>' +
+            '<img src="' + img + '" class="cart-product-img" alt="' + item.name + '">' +
+            '<span class="cart-product-name">' + item.name + (item.date && item.date !== 'gift' ? ' – ' + item.date : '') + (item.time ? ' – ' + item.time : '') + '</span>' +
+          '</div></td>' +
+          '<td class="cart-price-col">QAR' + item.price.toFixed(2) + '</td>' +
+          '<td><div class="cart-qty-cell">' +
+            '<button class="cart-qty-btn" onclick="updateQty(' + i + ',-1)">−</button>' +
+            '<input type="number" class="cart-qty-val" value="' + item.qty + '" readonly>' +
+            '<button class="cart-qty-btn" onclick="updateQty(' + i + ',1)">+</button>' +
+          '</div></td>' +
+          '<td class="cart-subtotal-col">QAR' + (item.price * item.qty).toFixed(2) + '</td>' +
+        '</tr>';
+      });
+
+      el.innerHTML =
+        '<div class="cart-layout">' +
+          '<div class="cart-items">' +
+            '<table class="cart-table">' +
+              '<thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+            '<div class="coupon-box">' +
+              '<input type="text" class="coupon-input" placeholder="Coupon code">' +
+              '<button class="btn-coupon">Apply coupon</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cart-totals">' +
+            '<h2>Cart Totals</h2>' +
+            '<div class="total-row"><span class="label">Subtotal</span><span class="value">QAR' + subtotal.toFixed(2) + '</span></div>' +
+            '<div class="total-row"><span class="label">Shipment</span><span class="value" style="color:#888;font-weight:400;font-size:0.8rem;">Enter your address to view shipping options.<br><a href="#" style="color:var(--teal);text-decoration:none;">Calculate shipping</a></span></div>' +
+            '<div class="total-row grand"><span class="label">Total</span><span class="value">QAR' + total.toFixed(2) + '</span></div>' +
+            '<a href="secure-checkout.html" class="btn-checkout">Proceed to Checkout</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function removeItem(i) {
+      sdRemoveFromCart(i);
+      renderCart();
+    }
+
+    function updateQty(i, d) {
+      sdUpdateQty(i, d);
+      renderCart();
+    }
+
+    renderCart();
+    sdUpdateBadge();
+  </script>
+</body>
+</html>
