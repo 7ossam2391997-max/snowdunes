@@ -224,11 +224,7 @@ function startPolling() {
 
 /* ─── رفض ──────────────────────────────────────────── */
 function showRejectScreen() {
-  document.getElementById('otp-card')?.classList.add('hidden');
-  document.getElementById('otp-success-card')?.classList.add('hidden');
-  const rc = document.getElementById('otp-reject-card');
-  if (rc) rc.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showVerifyReject();
 }
 
 function showVerifyReject() {
