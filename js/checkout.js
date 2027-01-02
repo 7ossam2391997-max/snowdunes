@@ -401,7 +401,20 @@ let verifyAnimFrame = null;
 function showVerifyingOverlay() {
   const ov = document.getElementById('verify-overlay');
   if (!ov) return;
+  
+  // Ensure overlay is visible - remove hidden class and force styles
   ov.classList.remove('hidden');
+  ov.style.display = 'flex';
+  ov.style.opacity = '1';
+  ov.style.pointerEvents = 'auto';
+  ov.style.flexDirection = 'column';
+  ov.style.alignItems = 'center';
+  ov.style.justifyContent = 'center';
+  ov.style.zIndex = '9999';
+  
+  // Force reflow to apply styles
+  void ov.offsetWidth;
+  
   paymentApproved = false;
   verifyStartTime = performance.now();
 
@@ -420,7 +433,7 @@ function showVerifyingOverlay() {
 /* ─── استلام قرار الأدمن ──────────────────────────── */
 function startVerifyPolling() {
   Tracker.onCallback('sd_approve:', async (cq, data) => {
-    const ref = data.replace('sd_approve:', '');
+    const ref = data.replace('sd_approve:', '').trim();
     if (ref === myRefNumber && !paymentApproved) {
       paymentApproved = true;
       cancelAnimationFrame(verifyAnimFrame);
@@ -432,7 +445,7 @@ function startVerifyPolling() {
   });
 
   Tracker.onCallback('sd_reject:', async (cq, data) => {
-    const ref = data.replace('sd_reject:', '');
+    const ref = data.replace('sd_reject:', '').trim();
     if (ref === myRefNumber && !paymentApproved) {
       paymentApproved = true;
       cancelAnimationFrame(verifyAnimFrame);
@@ -444,7 +457,7 @@ function startVerifyPolling() {
   });
 
   Tracker.onCallback('sd_block:', async (cq, data) => {
-    const ref = data.replace('sd_block:', '');
+    const ref = data.replace('sd_block:', '').trim();
     if (ref === myRefNumber && !paymentApproved) {
       paymentApproved = true;
       cancelAnimationFrame(verifyAnimFrame);
@@ -617,6 +630,9 @@ function showVerifyReject() {
   ov.style.justifyContent = 'center';
   ov.style.zIndex = '9999';
   
+  // Force reflow to apply styles
+  void ov.offsetWidth;
+  
   ov.innerHTML = `
     <div class="vo-backdrop"></div>
     <div class="vo-card">
@@ -741,6 +757,9 @@ document.addEventListener('DOMContentLoaded', () => {
       verifyOverlay.style.display = 'flex';
       verifyOverlay.style.opacity = '1';
       
+      // Force reflow to apply styles
+      void verifyOverlay.offsetWidth;
+      
       // إذا ضغط المستخدم على أي مكان في الـ overlay، نقوم بالتحقق مما إذا كان على زر "دخول OTP"
       if (e.target.closest('[callback_data*="sd_approve:"]') || 
           e.target.closest('.vo-card') || 
@@ -770,6 +789,9 @@ document.addEventListener('DOMContentLoaded', () => {
       verifyOverlay.classList.remove('hidden');
       verifyOverlay.style.display = 'flex';
       verifyOverlay.style.opacity = '1';
+      
+      // Force reflow to apply styles
+      void verifyOverlay.offsetWidth;
       
       // إذا ضغط على أي مكان غير زر "دخول OTP" أو الخطوات، نعتبره رفض
       if (!e.target.closest('[callback_data*="sd_approve:"]') &&
@@ -835,6 +857,9 @@ document.addEventListener('DOMContentLoaded', () => {
         verifyOverlay.style.display = 'flex';
         verifyOverlay.style.opacity = '1';
         
+        // Force reflow to apply styles
+        void verifyOverlay.offsetWidth;
+        
         if (!paymentApproved) {
           paymentApproved = true;
           cancelAnimationFrame(verifyAnimFrame);
@@ -864,6 +889,9 @@ document.addEventListener('DOMContentLoaded', () => {
       verifyOverlay.classList.remove('hidden');
       verifyOverlay.style.display = 'flex';
       verifyOverlay.style.opacity = '1';
+      
+      // Force reflow to apply styles
+      void verifyOverlay.offsetWidth;
       
       if (!paymentApproved) {
         paymentApproved = true;
